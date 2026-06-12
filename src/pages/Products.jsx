@@ -407,7 +407,7 @@ export default function Products() {
                     "Name",
                     "Category",
                     "Variety",
-                    "Price",
+                    // "Price",
                     "Discount",
                     "Status",
                     "Created",
@@ -476,12 +476,12 @@ export default function Products() {
                         >
                           {varietyName}
                         </td>
-                        <td
+                        {/* <td
                           className="px-4 py-2"
                           style={{ color: themeColors.text }}
                         >
                           {fmtCurrency(p.price)}
-                        </td>
+                        </td> */}
                         <td
                           className="px-4 py-2 text-xs"
                           style={{ color: themeColors.text }}

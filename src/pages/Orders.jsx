@@ -507,8 +507,6 @@ function Orders() {
 
     drawLine("Shipping Charges:", fmtPDF(order.shippingCharges || 0), finalY);
     finalY += 5;
-
-    drawLine("Handling Fee:", fmtPDF(order.handlingFee || 0), finalY);
     finalY += 8;
 
     doc.setFontSize(12);
