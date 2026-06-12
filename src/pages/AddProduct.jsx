@@ -497,7 +497,7 @@ function AddProduct() {
             ingredients: prod.about?.ingredients || "",
             shelfLife: prod.about?.shelfLife || "",
             weightOptions: Array.isArray(prod.weightOptions) && prod.weightOptions.length > 0 
-              ? prod.weightOptions.map(wo => ({ weight: wo.weight, price: String(wo.price) })) 
+              ? prod.weightOptions.map(wo => ({ weight: wo.weight, price: String(wo.price), discountPercent: wo.discountPercent != null ? String(wo.discountPercent) : "" })) 
               : [],
             vendor_id: prod.vendor_id?._id || prod.vendor_id || "",
             relatedProducts: Array.isArray(prod.relatedProducts)
@@ -590,7 +590,7 @@ function AddProduct() {
     };
     fd.append("about", JSON.stringify(aboutData));
     fd.append("weightOptions", JSON.stringify(
-      form.weightOptions.map(wo => ({ weight: wo.weight, price: Number(wo.price) || 0 }))
+      form.weightOptions.map(wo => ({ weight: wo.weight, price: Number(wo.price) || 0, discountPercent: Number(wo.discountPercent) || 0 }))
     ));
     fd.append("relatedProducts", JSON.stringify(form.relatedProducts || []));
 
@@ -857,7 +857,7 @@ function AddProduct() {
                             if (e.target.checked) {
                               setForm(prev => ({
                                 ...prev,
-                                weightOptions: [...prev.weightOptions, { weight: option, price: "" }]
+                                weightOptions: [...prev.weightOptions, { weight: option, price: "", discountPercent: "" }]
                               }));
                             } else {
                               setForm(prev => ({
@@ -872,30 +872,57 @@ function AddProduct() {
                       </label>
                       
                       {isChecked && (
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium">Price (₹):</span>
-                          <input
-                            type="number"
-                            min="0"
-                            value={existingOption.price}
-                            disabled={isView}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setForm(prev => ({
-                                ...prev,
-                                weightOptions: prev.weightOptions.map(wo => 
-                                  wo.weight === option ? { ...wo, price: val } : wo
-                                )
-                              }));
-                            }}
-                            className="px-2 py-1 rounded border text-sm w-32 focus:outline-none focus:ring-2"
-                            style={{
-                              backgroundColor: themeColors.background,
-                              borderColor: themeColors.border,
-                            }}
-                            placeholder="e.g. 500"
-                            required
-                          />
+                        <div className="flex flex-wrap items-center gap-4">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-medium">Price (₹):</span>
+                            <input
+                              type="number"
+                              min="0"
+                              value={existingOption.price}
+                              disabled={isView}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setForm(prev => ({
+                                  ...prev,
+                                  weightOptions: prev.weightOptions.map(wo => 
+                                    wo.weight === option ? { ...wo, price: val } : wo
+                                  )
+                                }));
+                              }}
+                              className="px-2 py-1 rounded border text-sm w-24 focus:outline-none focus:ring-2"
+                              style={{
+                                backgroundColor: themeColors.background,
+                                borderColor: themeColors.border,
+                              }}
+                              placeholder="e.g. 500"
+                              required
+                            />
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-medium">Discount (%):</span>
+                            <input
+                              type="number"
+                              min="0"
+                              max="100"
+                              value={existingOption.discountPercent !== undefined ? existingOption.discountPercent : ""}
+                              disabled={isView}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setForm(prev => ({
+                                  ...prev,
+                                  weightOptions: prev.weightOptions.map(wo => 
+                                    wo.weight === option ? { ...wo, discountPercent: val } : wo
+                                  )
+                                }));
+                              }}
+                              className="px-2 py-1 rounded border text-sm w-24 focus:outline-none focus:ring-2"
+                              style={{
+                                backgroundColor: themeColors.background,
+                                borderColor: themeColors.border,
+                              }}
+                              placeholder="e.g. 10"
+                            />
+                          </div>
                         </div>
                       )}
                     </div>
